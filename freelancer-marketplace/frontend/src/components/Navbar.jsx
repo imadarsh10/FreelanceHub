@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { FiBell, FiLogOut, FiPlus, FiMenu } from 'react-icons/fi';
+import { FiBell, FiLogOut, FiPlus, FiMenu, FiSun, FiMoon } from 'react-icons/fi';
 import { getNotifications, getUnreadCount, markNotificationRead } from '../services/api';
 
-const Navbar = ({ user, setUser }) => {
+const Navbar = ({ user, setUser, theme, toggleTheme }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const [showNotifications, setShowNotifications] = useState(false);
@@ -96,6 +96,10 @@ const Navbar = ({ user, setUser }) => {
                     <Link to="/gigs" className={`navbar-link ${location.pathname === '/gigs' ? 'active' : ''}`}>
                         Browse Gigs
                     </Link>
+
+                    <button className="theme-toggle" onClick={toggleTheme} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+                        {theme === 'dark' ? <FiSun /> : <FiMoon />}
+                    </button>
 
                     {user ? (
                         <>

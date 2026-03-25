@@ -3,42 +3,99 @@
    ============================================ */
 
 /* CSS Variables */
-:root {
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --secondary: #8b5cf6;
-  --accent: #06b6d4;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
+:root, [data-theme='dark'] {
+  /* DARK THEME - Nothing Phone Style */
+  --primary: #ffffff;
+  --primary-light: #e0e0e0;
+  --primary-dark: #aaaaaa;
+  --secondary: #cccccc;
+  --accent: #e60000;
+  --success: #00cc00;
+  --warning: #ffcc00;
+  --danger: #e60000;
 
-  --bg-primary: #0f0f1a;
-  --bg-secondary: #1a1a2e;
-  --bg-card: #16213e;
-  --bg-card-hover: #1e2d4a;
-  --bg-input: #1a1a2e;
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-nav: rgba(0, 0, 0, 0.8);
+  --bg-card: #121212;
+  --bg-card-hover: #1a1a1a;
+  --bg-input: #0a0a0a;
   --bg-glass: rgba(255, 255, 255, 0.05);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-nav: #ffffff;
+  --text-muted: #666666;
 
-  --border: #2d2d44;
-  --border-light: rgba(255, 255, 255, 0.1);
+  --border: #333333;
+  --border-light: rgba(255, 255, 255, 0.15);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.9);
+  --shadow-glow: 0 0 20px rgba(255, 255, 255, 0.05);
+  --btn-text: #000000;
+  --shadow-btn: rgba(255, 255, 255, 0.3);
+  --hero-gradient: rgba(255, 255, 255, 0.08);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.15s ease;
+}
+
+[data-theme='light'] {
+  /* LIGHT THEME - Sharp Nothing Style */
+  --primary: #000000;
+  --primary-light: #333333;
+  --primary-dark: #000000;
+  --secondary: #666666;
+  --accent: #e60000; 
+  --success: #008800;
+  --warning: #ccaa00;
+  --danger: #e60000;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f3f3;
+  --bg-nav: #000000; /* Keeping Navbar Dark for high contrast/nothing aesthetic */
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafafa;
+  --bg-input: #f3f3f3;
+  --bg-glass: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #000000;
+  --text-secondary: #4a4a4a;
+  --text-nav: #ffffff; /* Requested white text for nav in light theme */
+  --text-muted: #888888;
+
+  --border: #dfdfdf;
+  --border-light: rgba(0, 0, 0, 0.1);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.02);
+  --btn-text: #ffffff;
+  --shadow-btn: rgba(0, 0, 0, 0.15);
+  --hero-gradient: rgba(0, 0, 0, 0.04);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
 /* Reset */
@@ -78,7 +135,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(15, 15, 26, 0.85);
+  background: var(--bg-nav);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-light);
   padding: 0 2rem;
@@ -97,7 +154,7 @@ img {
 .navbar-logo {
   font-size: 1.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: linear-gradient(135deg, #ffffff, #aaaaaa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -120,7 +177,7 @@ img {
 .navbar-link {
   padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
-  color: var(--text-secondary);
+  color: var(--text-nav);
   font-weight: 500;
   font-size: 0.9rem;
   transition: var(--transition);
@@ -130,13 +187,14 @@ img {
 }
 
 .navbar-link:hover {
-  color: var(--text-primary);
-  background: var(--bg-glass);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .navbar-link.active {
-  color: var(--primary-light);
-  background: rgba(99, 102, 241, 0.1);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 700;
 }
 
 .navbar-btn {
@@ -151,23 +209,25 @@ img {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: white;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  color: var(--btn-text);
+  font-weight: 700;
+  box-shadow: 0 4px 15px var(--shadow-btn);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 6px 25px var(--shadow-btn);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--primary-light);
-  border: 1.5px solid var(--primary);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
 }
 
 .btn-outline:hover {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .btn-danger {
@@ -188,7 +248,7 @@ img {
   transition: var(--transition);
   background: none;
   border: none;
-  color: var(--text-secondary);
+  color: var(--text-nav);
   font-size: 1.2rem;
 }
 
@@ -227,10 +287,32 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--btn-text);
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 0 0.5rem;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: rotate(15deg);
 }
 
 /* ============================================
@@ -254,9 +336,9 @@ img {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 70% 50%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
-              radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+  background: radial-gradient(circle at 30% 50%, var(--hero-gradient) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, var(--hero-gradient) 0%, transparent 50%),
+              radial-gradient(circle at 50% 80%, var(--hero-gradient) 0%, transparent 50%);
   animation: float 15s ease-in-out infinite;
 }
 
@@ -277,8 +359,8 @@ img {
   align-items: center;
   gap: 8px;
   padding: 0.5rem 1.25rem;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50px;
   font-size: 0.85rem;
   color: var(--primary-light);
@@ -331,13 +413,13 @@ img {
 
 .hero-btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: white;
+  color: #000000; font-weight: 700;
   box-shadow: var(--shadow-glow);
 }
 
 .hero-btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
 }
 
 .hero-btn-secondary {
@@ -479,7 +561,7 @@ img {
 .gig-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .gig-card-image {
@@ -683,7 +765,7 @@ img {
 
 .form-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
 .form-input::placeholder {
@@ -707,7 +789,7 @@ img {
 
 .form-select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
 .form-textarea {
@@ -727,7 +809,7 @@ img {
 
 .form-textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
 .form-btn {
@@ -777,7 +859,7 @@ img {
 
 .role-option.selected {
   border-color: var(--primary);
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .role-option:hover {
@@ -828,7 +910,7 @@ img {
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.75rem;
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(255, 255, 255, 0.15);
   color: var(--primary-light);
   border-radius: 50px;
   font-size: 0.8rem;
@@ -872,8 +954,8 @@ img {
 .gig-detail-category {
   display: inline-flex;
   padding: 0.35rem 1rem;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50px;
   font-size: 0.8rem;
   color: var(--primary-light);
@@ -957,7 +1039,7 @@ img {
 
 .gig-detail-tag {
   padding: 0.3rem 0.85rem;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 50px;
   font-size: 0.8rem;
   color: var(--primary-light);
@@ -1099,7 +1181,7 @@ img {
 }
 
 .order-card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .order-header {
@@ -1124,9 +1206,9 @@ img {
 }
 
 .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-.status-accepted { background: rgba(99, 102, 241, 0.15); color: var(--primary-light); }
-.status-in_progress { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
-.status-delivered { background: rgba(139, 92, 246, 0.15); color: var(--secondary); }
+.status-accepted { background: rgba(255, 255, 255, 0.15); color: var(--primary-light); }
+.status-in_progress { background: rgba(150, 150, 150, 0.15); color: var(--accent); }
+.status-delivered { background: rgba(200, 200, 200, 0.15); color: var(--secondary); }
 .status-completed { background: rgba(16, 185, 129, 0.15); color: var(--success); }
 .status-cancelled { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
@@ -1502,8 +1584,8 @@ img {
 
 .skill-tag {
   padding: 0.3rem 0.85rem;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50px;
   font-size: 0.8rem;
   color: var(--primary-light);

@@ -16,6 +16,7 @@ import Profile from './pages/Profile';
 
 function App() {
     const [user, setUser] = useState(null);
+    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
 
     useEffect(() => {
         const storedUser = localStorage.getItem('user');
@@ -24,9 +25,18 @@ function App() {
         }
     }, []);
 
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark');
+    };
+
     return (
         <div className="App">
-            <Navbar user={user} setUser={setUser} />
+            <Navbar user={user} setUser={setUser} theme={theme} toggleTheme={toggleTheme} />
             <main>
                 <Routes>
                     <Route path="/" element={<Home user={user} />} />
@@ -40,7 +50,7 @@ function App() {
                 </Routes>
             </main>
             <Footer />
-            <ToastContainer theme="dark" />
+            <ToastContainer theme={theme} />
         </div>
     );
 }
