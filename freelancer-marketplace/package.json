@@ -1,0 +1,15 @@
+{
+  "name": "freelancer-marketplace",
+  "version": "1.0.0",
+  "description": "A full-stack **Freelancer Marketplace** application built with **Microservices Architecture**, similar to platforms like Fiverr. Freelancers can post gigs, clients can browse and place orders, and both receive real-time notifications.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix api-gateway\" \"npm run dev --prefix user-service\" \"npm run dev --prefix gig-service\" \"npm run dev --prefix order-service\" \"npm run dev --prefix notification-service\" \"npm run dev --prefix frontend\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
